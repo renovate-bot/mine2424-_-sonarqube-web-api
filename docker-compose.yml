@@ -1,0 +1,19 @@
+services:
+  sonarqube-client:
+    build: .
+    container_name: sonarqube-web-api
+    env_file:
+      - .env
+    volumes:
+      # 開発時にコードをマウント（必要に応じて）
+      - ./src:/app/src
+    # Dockerコンテナからホストマシンにアクセスするための設定
+    # macOS/Windows: host.docker.internal が自動的に利用可能
+    # Linux: extra_hosts で host.docker.internal を追加
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # 環境変数を直接指定することも可能
+    # environment:
+    #   - SONARQUBE_URL=${SONARQUBE_URL}
+    #   - SONARQUBE_TOKEN=${SONARQUBE_TOKEN}
+    #   - SONARQUBE_PROJECT_KEY=${SONARQUBE_PROJECT_KEY}
